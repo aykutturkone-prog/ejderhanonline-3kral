@@ -1,2 +1,1 @@
-// Oyun güncellenince sadece bu linki değiştirin
-window.EJDERHAN_OYUN_LINKI="https://itch.io/embed-upload/21402667?color=333333";
+window.EJDERHAN_OYUN_LINKI="https://itch.io/embed-upload/21416917?color=333333";
