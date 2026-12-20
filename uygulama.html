@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140e0a">
+<title>Ejderhan: Üç Krallık</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#140e0a;overflow:hidden}
+  #oyun{position:fixed;inset:0;width:100%;height:100%;border:0;background:#140e0a}
+  #yuk{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#d8b46a;font:600 16px Georgia,serif}
+  #yuk img{width:96px;height:96px;border-radius:18px;box-shadow:0 0 24px #d8b46a55}
+</style>
+</head>
+<body>
+<div id="yuk"><img src="ikon-192.png" alt=""><span>Ejderhan yükleniyor…</span></div>
+<script src="oyun-ayar.js"></script>
+<script>
+  // Oyun itch.io'dan yüklenir; adres sitedeki oyun-ayar.js dosyasından gelir (oyun güncellenince APK'yı değiştirmeye gerek yok)
+  (function () {
+    var src = window.EJDERHAN_OYUN_LINKI;
+    var y = document.getElementById('yuk');
+    if (!src) { y.lastChild.textContent = 'Oyun adresi bulunamadı. İnternet bağlantını kontrol edip uygulamayı yeniden aç.'; return; }
+    var f = document.createElement('iframe');
+    f.id = 'oyun'; f.src = src; f.allow = 'autoplay; fullscreen; gamepad; clipboard-write'; f.setAttribute('allowfullscreen', '');
+    f.onload = function () { setTimeout(function () { y.remove(); }, 400); };
+    document.body.appendChild(f);
+  })();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
