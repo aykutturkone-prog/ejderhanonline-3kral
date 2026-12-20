@@ -1,1 +1,1 @@
-window.EJDERHAN_OYUN_LINKI="https://itch.io/embed-upload/21670039?color=333333";
+window.EJDERHAN_OYUN_LINKI="https://itch.io/embed-upload/21673741?color=333333";
